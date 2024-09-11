@@ -2,7 +2,7 @@
 #+latex_header: \usepackage[textwidth=15cm,textheight=21cm]{geometry}
 
 #+TITLE: Architecture des Systèmes d'Exploitation Évolués\\
-#+TITLE: Université de Lille, Master 2 Info : A.A. 2023/2024
+#+TITLE: Université de Lille, Master 2 Info : A.A. 2024/2025
 #+AUTHOR: Giuseppe Lipari
 
 * Introduction 
@@ -127,7 +127,7 @@ Then, go inside the target directory and type
 
 ** Debian Image 
 
-   I prepared a Debian image that you can download [[https://filesender.renater.fr/?s=download&token=0ff91649-74d4-44dd-86e2-bb2100fd2628][here]].  Then, to
+   I prepared a Debian image that you can download [[https://filesender.renater.fr/?s=download&token=0d36a6f0-672a-45cc-9cf3-12b30c8656a4][here]].  Then, to
    test if it works, you can run the script =kvm.sh= to run the image
    into a QEMU-KVM virtual machine.
 
