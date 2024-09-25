@@ -1,36 +1,36 @@
 
 # Table of Contents
 
-1.  [Introduction](#org0da032c)
-    1.  [Compiling the kernel](#org2e06527)
-        1.  [WARNING](#org19267b6)
-        2.  [Debugging](#org7197c14)
-        3.  [Compiling](#orga1c2c8a)
-    2.  [Debian Image](#orga9e2585)
-        1.  [Prepare an image](#org31cd775)
-    3.  [Run the new kernel](#orgfbe5994)
-    4.  [Network problems](#org78a2445)
-2.  [Linux kernel device programming](#org2f6153c)
-    1.  [Part 1 : from "Hello world" to char devices](#org62f2654)
-        1.  [Compiling and executing hello-1.ko](#orgee80d99)
-        2.  [Sycalls](#org575945c)
-        3.  [Character devices drivers](#org79d1a25)
-        4.  [From user space to kernel space](#org46b0213)
-    2.  [First TP](#orgb1aaaec)
-    3.  [Part 2: Sysfs and ioctl](#orgb9660fb)
-    4.  [Second TP](#org4fd759a)
-    5.  [Part 3: Blocking and sleeping](#org53a1521)
-        1.  [Task structure](#org5d114a5)
-        2.  [Blocking Processes and threads](#org4b6eca5)
-        3.  [Mutexes](#org7025399)
-        4.  [Spinlocks and atomic operations](#org3f2f2d9)
-    6.  [Third TP: Blocking processes](#org4631a43)
-    7.  [Part 4: Interrupts](#org84ad59d)
-    8.  [Fourth TP (optional): Interrupt handling](#orgb9f162d)
+1.  [Introduction](#orga5f5560)
+    1.  [Compiling the kernel](#orgf1142f0)
+        1.  [WARNING](#orgc34358b)
+        2.  [Debugging](#org1baca8e)
+        3.  [Compiling](#orgbba62ba)
+    2.  [Debian Image](#orgb1e2442)
+        1.  [Prepare an image](#org3eaa1ce)
+    3.  [Run the new kernel](#org1150d8f)
+    4.  [Network problems](#org5ff43fb)
+2.  [Linux kernel device programming](#org82d4b1d)
+    1.  [Part 1 : from "Hello world" to char devices](#orgf216eb2)
+        1.  [Compiling and executing hello-1.ko](#org7ca772e)
+        2.  [Sycalls](#org85f18cf)
+        3.  [Character devices drivers](#orga469b09)
+        4.  [From user space to kernel space](#orgd89e497)
+    2.  [First TP](#orgc4edc59)
+    3.  [Part 2: Sysfs and ioctl](#orgb2daca4)
+    4.  [Second TP](#orgaeaf5bc)
+    5.  [Part 3: Blocking and sleeping](#org1f95e32)
+        1.  [Task structure](#orga50bfbc)
+        2.  [Blocking Processes and threads](#org3bc257a)
+        3.  [Mutexes](#orgd2f158a)
+        4.  [Spinlocks and atomic operations](#org7936113)
+    6.  [Third TP: Blocking processes](#org0617761)
+    7.  [Part 4: Interrupts](#org43c144c)
+    8.  [Fourth TP (optional): Interrupt handling](#org8555879)
 
 
 
-<a id="org0da032c"></a>
+<a id="orga5f5560"></a>
 
 # Introduction
 
@@ -58,7 +58,7 @@ First, some information on how to download, compile and launch the
 kernel in a virtual machine.
 
 
-<a id="org2e06527"></a>
+<a id="orgf1142f0"></a>
 
 ## Compiling the kernel
 
@@ -114,7 +114,7 @@ virtio drivers too, but they are not mandatory for our course.
 out, then save the configuration file. 
 
 
-<a id="org19267b6"></a>
+<a id="orgc34358b"></a>
 
 ### WARNING
 
@@ -131,7 +131,7 @@ Change it to this:
 Please, check that libssl-dev is installed in your system.
 
 
-<a id="org7197c14"></a>
+<a id="org1baca8e"></a>
 
 ### Debugging
 
@@ -152,7 +152,7 @@ In this course, it is not necessary to use gdb, so you can skip the
 above.
 
 
-<a id="orga1c2c8a"></a>
+<a id="orgbba62ba"></a>
 
 ### Compiling
 
@@ -172,19 +172,20 @@ so relax and continue reading the rest of the documentation while
 the kernel compiles.
 
 
-<a id="orga9e2585"></a>
+<a id="orgb1e2442"></a>
 
 ## Debian Image
 
-I prepared a Debian image that you can download [here](https://filesender.renater.fr/?s=download&token=0d36a6f0-672a-45cc-9cf3-12b30c8656a4).  Then, to
-test if it works, you can run the script `kvm.sh` to run the image
-into a QEMU-KVM virtual machine.
+I prepared a Debian image that you can download [here](https://filesender.renater.fr/?s=download&token=0d36a6f0-672a-45cc-9cf3-12b30c8656a4) (if renater
+dos not work, please try this [link](https://www.fil.univ-lille.fr/~lipari/asee/)).  Then, to test if it works,
+you can run the script `kvm.sh` to run the image into a QEMU-KVM
+virtual machine.
 
 **Optional:** If you want to prepare your own image, please follow
 the instructions below.
 
 
-<a id="org31cd775"></a>
+<a id="org3eaa1ce"></a>
 
 ### Prepare an image
 
@@ -202,7 +203,7 @@ Please notice that you may need to install `sudo` and other
 packages in your debian image.
 
 
-<a id="orgfbe5994"></a>
+<a id="org1150d8f"></a>
 
 ## Run the new kernel
 
@@ -219,7 +220,7 @@ Then you can connect to the virtual machine using
 For my image, in both cases the password is `asee`.
 
 
-<a id="org78a2445"></a>
+<a id="org5ff43fb"></a>
 
 ## Network problems
 
@@ -242,7 +243,7 @@ lines to the file `/etc/network/interfaces`
     iface <interface> inet dhcp
 
 
-<a id="org2f6153c"></a>
+<a id="org82d4b1d"></a>
 
 # Linux kernel device programming
 
@@ -264,7 +265,7 @@ to search the kernel tree and explore the code:
 <https://elixir.bootlin.com/linux/latest/source>
 
 
-<a id="org62f2654"></a>
+<a id="orgf216eb2"></a>
 
 ## Part 1 : from "Hello world" to char devices
 
@@ -272,7 +273,7 @@ This part covers Chapter 1 (Introduction), Chapter 4 (Hello World),
 Chapter 5 (Preliminaries) and Chapter 6 (Character Device Drivers).
 
 
-<a id="orgee80d99"></a>
+<a id="org7ca772e"></a>
 
 ### Compiling and executing hello-1.ko
 
@@ -304,7 +305,7 @@ all modules with `printk` by running the command
     root@debian:/home/asee#journalctl | tail -n 5 
 
 
-<a id="org575945c"></a>
+<a id="org85f18cf"></a>
 
 ### Sycalls
 
@@ -313,7 +314,7 @@ particular, run the example in section 5.2 to see the trace of
 syscalls.
 
 
-<a id="org79d1a25"></a>
+<a id="orga469b09"></a>
 
 ### Character devices drivers
 
@@ -354,7 +355,7 @@ overload such functions to perform operations on the device (rather
 than on a classical file on a disk). 
 
 
-<a id="org46b0213"></a>
+<a id="orgd89e497"></a>
 
 ### From user space to kernel space
 
@@ -377,7 +378,7 @@ content into an address in kernel space. The reverse function is
 `get_user` and `put_user`.
 
 
-<a id="orgb1aaaec"></a>
+<a id="orgc4edc59"></a>
 
 ## First TP
 
@@ -413,7 +414,7 @@ will print on screen "bcdefghijklmnopq" (the first 'a' has been
 overwritten). So, only the last 16 characters will be shown.
 
 
-<a id="orgb9660fb"></a>
+<a id="orgb2daca4"></a>
 
 ## Part 2: Sysfs and ioctl
 
@@ -425,7 +426,7 @@ Read [section 8](https://sysprog21.github.io/lkmpg/#sysfs-interacting-with-your-
 interface. Read, understand, compile and execute the example.
 
 
-<a id="org4fd759a"></a>
+<a id="orgaeaf5bc"></a>
 
 ## Second TP
 
@@ -456,7 +457,7 @@ global and accessible to every process.
 Implement and test your module. 
 
 
-<a id="org53a1521"></a>
+<a id="org1f95e32"></a>
 
 ## Part 3: Blocking and sleeping
 
@@ -465,7 +466,7 @@ Read [section 11](https://sysprog21.github.io/lkmpg/#blocking-processes-and-thre
 Read [section 12](https://sysprog21.github.io/lkmpg/#avoiding-collisions-and-deadlocks) of the book. Read, understand, compile and execute the examples. 
 
 
-<a id="org5d114a5"></a>
+<a id="orga50bfbc"></a>
 
 ### Task structure
 
@@ -493,7 +494,7 @@ and so many other things. One of the most important is the task
     but the structure has not been deleted yet.
 
 
-<a id="org4b6eca5"></a>
+<a id="org3bc257a"></a>
 
 ### Blocking Processes and threads
 
@@ -502,7 +503,7 @@ sleep) by changing its status and inserting it in a waiting queue.
 See `modules/sleepmod.c` and the description [here](https://sysprog21.github.io/lkmpg/#sleep).
 
 
-<a id="org7025399"></a>
+<a id="orgd2f158a"></a>
 
 ### Mutexes
 
@@ -518,7 +519,7 @@ for example the code of the most common case [here](https://elixir.bootlin.com/l
 them when you have no stringent performance requirement.
 
 
-<a id="org3f2f2d9"></a>
+<a id="org7936113"></a>
 
 ### Spinlocks and atomic operations
 
@@ -531,7 +532,7 @@ mutexes instead). Finally, for single operations on simple data
 (i.e. integers), consider using atomic operations.
 
 
-<a id="org4631a43"></a>
+<a id="org0617761"></a>
 
 ## Third TP: Blocking processes
 
@@ -559,7 +560,7 @@ block the tasks under certain circumstances.
     -   Try to think about using a mutex. What does it change?
 
 
-<a id="org84ad59d"></a>
+<a id="org43c144c"></a>
 
 ## Part 4: Interrupts
 
@@ -573,7 +574,7 @@ int, as described here:
 <https://embetronicx.com/tutorials/linux/device-drivers/linux-device-driver-tutorial-part-13-interrupt-example-program-in-linux-kernel/>
 
 
-<a id="orgb9f162d"></a>
+<a id="org8555879"></a>
 
 ## Fourth TP (optional): Interrupt handling
 
