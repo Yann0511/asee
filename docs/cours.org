@@ -101,9 +101,10 @@ out, then save the configuration file.
    save you some reboot.
 
    If you want to use gdb for debugging the kernel, the procedure is a
-   little more complex. I suggest you look at the following link:
+   little more complex. I suggest you look at the following links:
 
-   https://www.josehu.com/memo/2021/01/02/linux-kernel-build-debug.html
+   - https://qemu-project.gitlab.io/qemu/system/gdb.html
+   - https://blog.quarkslab.com/linux-kernel-instrumentation-from-qemu-and-gdb.html
 
    In this course, it is not necessary to use gdb, so you can skip the
    above.
@@ -132,24 +133,10 @@ Then, go inside the target directory and type
    you can run the script =kvm.sh= to run the image into a QEMU-KVM
    virtual machine.
 
-   *Optional:* If you want to prepare your own image, please follow
-   the instructions below.
-   
-*** Prepare an image 
-
-    Download a ISO from Debian.
-
-    Create an image (http://wiki.colar.net/creating_a_qemu_image_and_installing_debian_in_it)
-
-    : qemu-img create -f qcow debian.qcow 2G
-    : qemu -cdrom debian.iso -hda debian.img -boot d
-  
-    You can use the script =kvm-prepare.sh= to install your own debian
-    image, or you can use the one I prepared for you. 
-
-    Please notice that you may need to install =sudo= and other
-    packages in your debian image.
-  
+   *Optional:* If you want to prepare your own image (for example,
+   based on Fedora instead of Debian), please follow the instructions
+   at the end of this README.
+     
 ** Run the new kernel 
 
    Once the kernel has been compiled, run the script =kvm-mykernel.sh=
@@ -430,7 +417,6 @@ Read [[https://sysprog21.github.io/lkmpg/#avoiding-collisions-and-deadlocks][sec
    (i.e. integers), consider using atomic operations.
 
 
-
 ** Third TP: Blocking processes 
 
   We continue the work done in TP2, and we add the possibility to
@@ -456,28 +442,45 @@ Read [[https://sysprog21.github.io/lkmpg/#avoiding-collisions-and-deadlocks][sec
        you must release the spinlock before sleeping
      - Try to think about using a mutex. What does it change?
 	 
-** Part 4: Interrupts 
 
-Read [[https://sysprog21.github.io/lkmpg/#interrupt-handlers][Section 15]] of the book.  
 
-We are developing in a virtual machine that simulates a PC, so we have
-no way for the moment to install a physical button on the GPIO. To
-simulate the occurrence of an interrupt, we can use the HW instruction
-int, as described here: 
 
-  https://embetronicx.com/tutorials/linux/device-drivers/linux-device-driver-tutorial-part-13-interrupt-example-program-in-linux-kernel/
+* Prepare a OS image
 
-** Fourth TP (optional): Interrupt handling
+  Download a ISO from the distribution you like. For example
+  - https://www.debian.org/download 
+  - https://fedoraproject.org/
+  - https://www.suse.com/
 
-  Modify you previous code from TP3 so that, when a certain interrupt
-  arrives, every blocked task is unblocked and returns with an error.
-  To simulate the occurrence of an interrupt, you can implement a
-  special sysfs variable that, when written, will raise the interrupt
-  with INT.
+  In the following we are going to assume Debian. Suppose you just
+  downloaded the =debian.iso= file from the Debian website
+  above. Also, the commands below assume that you are on Ubuntu. In
+  other distrubutions, the name of the commands may change.
+
+  An "image", in the OS world, is a file that may be used as a virtual
+  hard disk. In particular, the =debian.iso= has an internal structure
+  that make it possible to use it as a virtual cdrom, that we will use
+  to install the OS in our virtual machine. 
+
+  First of all, we create an image file that will be used as an hard
+  disk.
   
+  : qemu-img create -f qcow debian.qcow 2G
 
+  This prepared a file of 2 gigabytes, named =debian.qcow= and formats
+  it as if it were an hard disk.
 
+  The following command boots the virtual machine: 
+  
+  : qemu -cdrom debian.iso -hda debian.qcow -boot d
 
+  The file =debian.iso= is mounted as a cdrom, while =debian.qcow= is
+  mounted as an hard disk. The installation procedure is launched, and
+  you can install the debian system onto the virtual machine, as if it
+  were a new PC.  
+
+  Please notice that you may need to install =sudo= and other packages
+  in your debian image before being able to use it for this course.
 
 
    
