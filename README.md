@@ -1,34 +1,34 @@
 
 # Table of Contents
 
-1.  [Introduction](#org795980c)
-    1.  [Compiling the kernel](#orgb555d99)
-        1.  [WARNING](#org1115c33)
-        2.  [Debugging](#org863a801)
-        3.  [Compiling](#orgca72b99)
-    2.  [Debian Image](#org8529a1e)
-    3.  [Run the new kernel](#org49d3fc1)
-    4.  [Network problems](#org0866426)
-2.  [Linux kernel device programming](#org68ead99)
-    1.  [Part 1 : from "Hello world" to char devices](#org6095236)
-        1.  [Compiling and executing hello-1.ko](#orgaf1c6f3)
-        2.  [Sycalls](#org2d09b21)
-        3.  [Character devices drivers](#org55d30a3)
-        4.  [From user space to kernel space](#orgc26dd62)
-    2.  [First TP](#orgad6081b)
-    3.  [Part 2: Sysfs and ioctl](#org3e3ec1d)
-    4.  [Second TP](#org4606e35)
-    5.  [Part 3: Blocking and sleeping](#orgae136bd)
-        1.  [Task structure](#org96dfeea)
-        2.  [Blocking Processes and threads](#org41afc89)
-        3.  [Mutexes](#orgaaf48bf)
-        4.  [Spinlocks and atomic operations](#org9390a07)
-    6.  [Third TP: Blocking processes](#org32f67ec)
-3.  [Prepare a OS image](#org7e8de43)
+1.  [Introduction](#org9b654aa)
+    1.  [Compiling the kernel](#org168ceed)
+        1.  [WARNING](#orgcd26ea9)
+        2.  [Debugging](#org5a9ae0b)
+        3.  [Compiling](#org14371e5)
+    2.  [Debian Image](#orga2b53b2)
+    3.  [Run the new kernel](#org31f1017)
+    4.  [Network problems](#org8cb1616)
+2.  [Linux kernel device programming](#org6600142)
+    1.  [Part 1 : from "Hello world" to char devices](#org4431d98)
+        1.  [Compiling and executing hello-1.ko](#org17cd4af)
+        2.  [Sycalls](#org00853d6)
+        3.  [Character devices drivers](#org6ff2951)
+        4.  [From user space to kernel space](#org200c915)
+    2.  [First TP](#org17dd067)
+    3.  [Part 2: Sysfs and ioctl](#org8433dbb)
+    4.  [Second TP](#org09ca7d8)
+    5.  [Part 3: Blocking and sleeping](#org53d1f2c)
+        1.  [Task structure](#org3e8cd49)
+        2.  [Blocking Processes and threads](#org67fe634)
+        3.  [Mutexes](#org9b8c049)
+        4.  [Spinlocks and atomic operations](#orgfe2861f)
+    6.  [Third TP: Blocking processes](#org96fb59d)
+3.  [Appendix: How to prepare an OS image](#org0853f02)
 
 
 
-<a id="org795980c"></a>
+<a id="org9b654aa"></a>
 
 # Introduction
 
@@ -56,7 +56,7 @@ First, some information on how to download, compile and launch the
 kernel in a virtual machine.
 
 
-<a id="orgb555d99"></a>
+<a id="org168ceed"></a>
 
 ## Compiling the kernel
 
@@ -112,7 +112,7 @@ virtio drivers too, but they are not mandatory for our course.
 out, then save the configuration file. 
 
 
-<a id="org1115c33"></a>
+<a id="orgcd26ea9"></a>
 
 ### WARNING
 
@@ -129,7 +129,7 @@ Change it to this:
 Please, check that libssl-dev is installed in your system.
 
 
-<a id="org863a801"></a>
+<a id="org5a9ae0b"></a>
 
 ### Debugging
 
@@ -151,7 +151,7 @@ In this course, it is not necessary to use gdb, so you can skip the
 above.
 
 
-<a id="orgca72b99"></a>
+<a id="org14371e5"></a>
 
 ### Compiling
 
@@ -171,7 +171,7 @@ so relax and continue reading the rest of the documentation while
 the kernel compiles.
 
 
-<a id="org8529a1e"></a>
+<a id="orga2b53b2"></a>
 
 ## Debian Image
 
@@ -185,7 +185,7 @@ based on Fedora instead of Debian), please follow the instructions
 at the end of this README.
 
 
-<a id="org49d3fc1"></a>
+<a id="org31f1017"></a>
 
 ## Run the new kernel
 
@@ -202,7 +202,7 @@ Then you can connect to the virtual machine using
 For my image, in both cases the password is `asee`.
 
 
-<a id="org0866426"></a>
+<a id="org8cb1616"></a>
 
 ## Network problems
 
@@ -225,7 +225,7 @@ lines to the file `/etc/network/interfaces`
     iface <interface> inet dhcp
 
 
-<a id="org68ead99"></a>
+<a id="org6600142"></a>
 
 # Linux kernel device programming
 
@@ -247,7 +247,7 @@ to search the kernel tree and explore the code:
 <https://elixir.bootlin.com/linux/latest/source>
 
 
-<a id="org6095236"></a>
+<a id="org4431d98"></a>
 
 ## Part 1 : from "Hello world" to char devices
 
@@ -255,7 +255,7 @@ This part covers Chapter 1 (Introduction), Chapter 4 (Hello World),
 Chapter 5 (Preliminaries) and Chapter 6 (Character Device Drivers).
 
 
-<a id="orgaf1c6f3"></a>
+<a id="org17cd4af"></a>
 
 ### Compiling and executing hello-1.ko
 
@@ -287,7 +287,7 @@ all modules with `printk` by running the command
     root@debian:/home/asee#journalctl | tail -n 5 
 
 
-<a id="org2d09b21"></a>
+<a id="org00853d6"></a>
 
 ### Sycalls
 
@@ -296,7 +296,7 @@ particular, run the example in section 5.2 to see the trace of
 syscalls.
 
 
-<a id="org55d30a3"></a>
+<a id="org6ff2951"></a>
 
 ### Character devices drivers
 
@@ -337,7 +337,7 @@ overload such functions to perform operations on the device (rather
 than on a classical file on a disk). 
 
 
-<a id="orgc26dd62"></a>
+<a id="org200c915"></a>
 
 ### From user space to kernel space
 
@@ -360,7 +360,7 @@ content into an address in kernel space. The reverse function is
 `get_user` and `put_user`.
 
 
-<a id="orgad6081b"></a>
+<a id="org17dd067"></a>
 
 ## First TP
 
@@ -396,7 +396,7 @@ will print on screen "bcdefghijklmnopq" (the first 'a' has been
 overwritten). So, only the last 16 characters will be shown.
 
 
-<a id="org3e3ec1d"></a>
+<a id="org8433dbb"></a>
 
 ## Part 2: Sysfs and ioctl
 
@@ -408,7 +408,7 @@ Read [section 8](https://sysprog21.github.io/lkmpg/#sysfs-interacting-with-your-
 interface. Read, understand, compile and execute the example.
 
 
-<a id="org4606e35"></a>
+<a id="org09ca7d8"></a>
 
 ## Second TP
 
@@ -439,7 +439,7 @@ global and accessible to every process.
 Implement and test your module. 
 
 
-<a id="orgae136bd"></a>
+<a id="org53d1f2c"></a>
 
 ## Part 3: Blocking and sleeping
 
@@ -448,7 +448,7 @@ Read [section 11](https://sysprog21.github.io/lkmpg/#blocking-processes-and-thre
 Read [section 12](https://sysprog21.github.io/lkmpg/#avoiding-collisions-and-deadlocks) of the book. Read, understand, compile and execute the examples. 
 
 
-<a id="org96dfeea"></a>
+<a id="org3e8cd49"></a>
 
 ### Task structure
 
@@ -476,7 +476,7 @@ and so many other things. One of the most important is the task
     but the structure has not been deleted yet.
 
 
-<a id="org41afc89"></a>
+<a id="org67fe634"></a>
 
 ### Blocking Processes and threads
 
@@ -485,7 +485,7 @@ sleep) by changing its status and inserting it in a waiting queue.
 See `modules/sleepmod.c` and the description [here](https://sysprog21.github.io/lkmpg/#sleep).
 
 
-<a id="orgaaf48bf"></a>
+<a id="org9b8c049"></a>
 
 ### Mutexes
 
@@ -501,7 +501,7 @@ for example the code of the most common case [here](https://elixir.bootlin.com/l
 them when you have no stringent performance requirement.
 
 
-<a id="org9390a07"></a>
+<a id="orgfe2861f"></a>
 
 ### Spinlocks and atomic operations
 
@@ -514,7 +514,7 @@ mutexes instead). Finally, for single operations on simple data
 (i.e. integers), consider using atomic operations.
 
 
-<a id="org32f67ec"></a>
+<a id="org96fb59d"></a>
 
 ## Third TP: Blocking processes
 
@@ -542,11 +542,11 @@ block the tasks under certain circumstances.
     -   Try to think about using a mutex. What does it change?
 
 
-<a id="org7e8de43"></a>
+<a id="org0853f02"></a>
 
-# Prepare a OS image
+# Appendix: How to prepare an OS image
 
-Download a ISO from the distribution you like. For example
+Download a ISO for the distribution you like. For example:
 
 -   <https://www.debian.org/download>
 -   <https://fedoraproject.org/>
@@ -559,15 +559,14 @@ other distrubutions, the name of the commands may change.
 
 An "image", in the OS world, is a file that may be used as a virtual
 hard disk. In particular, the `debian.iso` has an internal structure
-that make it possible to use it as a virtual cdrom, that we will use
-to install the OS in our virtual machine. 
+that makes it possible to use it as a virtual cdrom, which we will
+use to install the OS in our virtual machine.
 
-First of all, we create an image file that will be used as an hard
-disk.
+First of all, we create an image file to be used as an hard disk.
 
     qemu-img create -f qcow debian.qcow 2G
 
-This prepared a file of 2 gigabytes, named `debian.qcow` and formats
+This prepares a file of 2 gigabytes, named `debian.qcow` and formats
 it as if it were an hard disk.
 
 The following command boots the virtual machine: 
@@ -575,9 +574,9 @@ The following command boots the virtual machine:
     qemu -cdrom debian.iso -hda debian.qcow -boot d
 
 The file `debian.iso` is mounted as a cdrom, while `debian.qcow` is
-mounted as an hard disk. The installation procedure is launched, and
+mounted as a hard disk. The installation procedure is launched, and
 you can install the debian system onto the virtual machine, as if it
-were a new PC.  
+were a new PC.
 
 Please notice that you may need to install `sudo` and other packages
 in your debian image before being able to use it for this course.

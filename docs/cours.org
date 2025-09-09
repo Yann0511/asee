@@ -445,9 +445,9 @@ Read [[https://sysprog21.github.io/lkmpg/#avoiding-collisions-and-deadlocks][sec
 
 
 
-* Prepare a OS image
+* Appendix: How to prepare an OS image
 
-  Download a ISO from the distribution you like. For example
+  Download a ISO for the distribution you like. For example:
   - https://www.debian.org/download 
   - https://fedoraproject.org/
   - https://www.suse.com/
@@ -459,15 +459,14 @@ Read [[https://sysprog21.github.io/lkmpg/#avoiding-collisions-and-deadlocks][sec
 
   An "image", in the OS world, is a file that may be used as a virtual
   hard disk. In particular, the =debian.iso= has an internal structure
-  that make it possible to use it as a virtual cdrom, that we will use
-  to install the OS in our virtual machine. 
+  that makes it possible to use it as a virtual cdrom, which we will
+  use to install the OS in our virtual machine.
 
-  First of all, we create an image file that will be used as an hard
-  disk.
+  First of all, we create an image file to be used as an hard disk.
   
   : qemu-img create -f qcow debian.qcow 2G
 
-  This prepared a file of 2 gigabytes, named =debian.qcow= and formats
+  This prepares a file of 2 gigabytes, named =debian.qcow= and formats
   it as if it were an hard disk.
 
   The following command boots the virtual machine: 
@@ -475,13 +474,12 @@ Read [[https://sysprog21.github.io/lkmpg/#avoiding-collisions-and-deadlocks][sec
   : qemu -cdrom debian.iso -hda debian.qcow -boot d
 
   The file =debian.iso= is mounted as a cdrom, while =debian.qcow= is
-  mounted as an hard disk. The installation procedure is launched, and
+  mounted as a hard disk. The installation procedure is launched, and
   you can install the debian system onto the virtual machine, as if it
-  were a new PC.  
+  were a new PC.
 
   Please notice that you may need to install =sudo= and other packages
   in your debian image before being able to use it for this course.
-
 
    
 
