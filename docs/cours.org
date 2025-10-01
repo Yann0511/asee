@@ -357,7 +357,9 @@ interface. Read, understand, compile and execute the example.
 
 ** Part 3: Blocking and sleeping 
 
-The slides by Luca Abeni on "Task Sleeping": [[file:~/Documents/corsi/2025-2026/ASEE/asee/kernel_intro_abeni.pdf]]
+The slides by Luca Abeni on "Task Sleeping": [[../kernel_intro_abeni.pdf][kernel_intro_abeni.pdf]]
+
+The example code is on the following repository: http://retis.santannapisa.it/luca/KernelProgramming/Src/SynchExamples.git
 
 
 # Read [[https://sysprog21.github.io/lkmpg/#blocking-processes-and-threads][section 11]] of the book. Read, understand, compile and execute the example in 11.1. 

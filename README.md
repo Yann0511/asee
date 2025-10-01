@@ -322,7 +322,9 @@ Implement and test your module.
 
 ## Part 3: Blocking and sleeping
 
-The slides by Luca Abeni on "Task Sleeping": <file:///home/lipari/Documents/corsi/2025-2026/ASEE/asee/kernel_intro_abeni.pdf>
+The slides by Luca Abeni on "Task Sleeping": [kernel\_intro\_abeni.pdf](../kernel_intro_abeni.pdf)
+
+The example code is on the following repository: <http://retis.santannapisa.it/luca/KernelProgramming/Src/SynchExamples.git>
 
 
 <a id="org1c7f8e5"></a>
