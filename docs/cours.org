@@ -357,32 +357,35 @@ interface. Read, understand, compile and execute the example.
 
 ** Part 3: Blocking and sleeping 
 
-Read [[https://sysprog21.github.io/lkmpg/#blocking-processes-and-threads][section 11]] of the book. Read, understand, compile and execute the example in 11.1. 
+The slides by Luca Abeni on "Task Sleeping": [[file:~/Documents/corsi/2025-2026/ASEE/asee/kernel_intro_abeni.pdf]]
 
-Read [[https://sysprog21.github.io/lkmpg/#avoiding-collisions-and-deadlocks][section 12]] of the book. Read, understand, compile and execute the examples. 
 
-*** Task structure
+# Read [[https://sysprog21.github.io/lkmpg/#blocking-processes-and-threads][section 11]] of the book. Read, understand, compile and execute the example in 11.1. 
 
-   Inside the kernel, a thread (or a process) is called a task. All
-   information about a task are contained in the [[https://elixir.bootlin.com/linux/latest/source/include/linux/sched.h#L661][task structure]].
+# Read [[https://sysprog21.github.io/lkmpg/#avoiding-collisions-and-deadlocks][section 12]] of the book. Read, understand, compile and execute the examples. 
 
-   In this task structure there are many relevant things: 
+# *** Task structure
 
-   - the process id (pid)
-   - its exit state (in case the task is in zombie state)
-   - the amount of time it has executed (the utime/stime/gtime fields)
-   - the scheduling policy for this task
-   - its priority
-   and so many other things. One of the most important is the task
-   =state=. A task can be in one of the [[https://elixir.bootlin.com/linux/latest/source/include/linux/sched.h#L82][following states]]: 
-   - =TASK_RUNNING=, the task is executing
-   - =TASK_INTERRUPTIBLE=, the process sleeps waiting for an event or a signal
-   - =TASK_UNINTERRUPTIBLE=, the process waits for something, but it
-     cannot be wake-up by a signal
-   - =TASK_STOPPED=, the task waits for a =SIG_CONTINUE=
-   - =TASK_TRACED=, the task has been suspended by a debugger
-   - =EXIT_ZOMBIE= and =EXIT_DEAD=, the task has finished executing,
-     but the structure has not been deleted yet.
+#    Inside the kernel, a thread (or a process) is called a task. All
+#    information about a task are contained in the [[https://elixir.bootlin.com/linux/latest/source/include/linux/sched.h#L661][task structure]].
+
+#    In this task structure there are many relevant things: 
+
+#    - the process id (pid)
+#    - its exit state (in case the task is in zombie state)
+#    - the amount of time it has executed (the utime/stime/gtime fields)
+#    - the scheduling policy for this task
+#    - its priority
+#    and so many other things. One of the most important is the task
+#    =state=. A task can be in one of the [[https://elixir.bootlin.com/linux/latest/source/include/linux/sched.h#L82][following states]]: 
+#    - =TASK_RUNNING=, the task is executing
+#    - =TASK_INTERRUPTIBLE=, the process sleeps waiting for an event or a signal
+#    - =TASK_UNINTERRUPTIBLE=, the process waits for something, but it
+#      cannot be wake-up by a signal
+#    - =TASK_STOPPED=, the task waits for a =SIG_CONTINUE=
+#    - =TASK_TRACED=, the task has been suspended by a debugger
+#    - =EXIT_ZOMBIE= and =EXIT_DEAD=, the task has finished executing,
+#      but the structure has not been deleted yet.
    
 
 *** Blocking Processes and threads
