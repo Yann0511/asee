@@ -1,4 +1,6 @@
-KDIR=../../build/kvm/
+CONFIG_MODULE_SIG=n
+
+KDIR=../../../build/kvm/
 
 obj-m += hello-1.o 
 PWD := $(CURDIR) 

@@ -22,18 +22,18 @@ topic. However, it is a good starting point for people that would like
 to pursue the topic of kernel programming. It is also useful for the
 students interested in other topics because it gives an overview of
 the internal workings of the kernel, and of the many difficulties that
-you can find in developing system code.
+you can encounter in developing system code.
 
-In this course, we will use the on-line book "The Linux Kernel
-Module Programming Guide" (https://sysprog21.github.io/lkmpg/)
+In this course, we will use the on-line book "The Linux Kernel Module
+Programming Guide" (https://sysprog21.github.io/lkmpg/)
 
 First, some information on how to download, compile and launch the
 kernel in a virtual machine.
 
 ** Compiling the kernel 
 
-Download the latest version of the Linux kernel from [[http://www.kernel.org]]. 
-Untar: 
+Download the latest version of the Linux kernel from
+[[http://www.kernel.org]]. Untar:
 
   : tar -xf linux-6.5.tar.xz
 
@@ -86,7 +86,7 @@ out, then save the configuration file.
    Change it to this:
 
    : CONFIG_SYSTEM_TRUSTED_KEYS=""
-   : CONFIG_SYSTEM_REVOCATION_KEYS="
+   : CONFIG_SYSTEM_REVOCATION_KEYS=""
 
    Please, check that libssl-dev is installed in your system.
 
@@ -128,8 +128,23 @@ Then, go inside the target directory and type
 
 ** Debian Image 
 
+   In this course we will develop a module of the Linux kernel. To
+   test your code, you will use a virtual machine.
+   
+   Therefore:
+   - the development (coding, compiling) will happen on your PC (which
+     we call *HOST* machine);
+   - testing will happen on the virtual machine (that we call *TARGET*
+     machine).
+
+   To install a virtual machine, we will use [[https://www.qemu.org/][QEMU]]. The virtual machine
+   will run an image of a Linux distribution, on which we will install
+   our compiled kernel, and the modules we will develop.
+
+*** TODO Change link to renater
+   
    I prepared a Debian image that you can download [[https://filesender.renater.fr/?s=download&token=0d36a6f0-672a-45cc-9cf3-12b30c8656a4][here]] (if renater
-   dos not work, please try this [[https://www.fil.univ-lille.fr/~lipari/asee/][link]]).  Then, to test if it works,
+   dos not work, please try this [[https://www.fil.univ-lille.fr/~lipari/asee/][link]]). Then, to test if it works,
    you can run the script =kvm.sh= to run the image into a QEMU-KVM
    virtual machine.
 
@@ -165,8 +180,10 @@ Then, go inside the target directory and type
    : dhclient -v <interface>
 
    where interface is the one that corresponds to the ethernet link in
-   the output of "ip a". To do this permanently, just add the following
-   lines to the file =/etc/network/interfaces=
+   the output of "ip a".
+
+   To do this permanently, just add the following lines to the file
+   =/etc/network/interfaces=
 
    : auto <interface>
    : iface <interface> inet dhcp
@@ -225,6 +242,7 @@ Once you load the module you can watch the last 5 messages emitted by
 all modules with =printk= by running the command
 
 : root@debian:/home/asee#journalctl | tail -n 5 
+
 
 *** Sycalls
 
