@@ -141,11 +141,9 @@ Then, go inside the target directory and type
    will run an image of a Linux distribution, on which we will install
    our compiled kernel, and the modules we will develop.
 
-*** TODO Change link to renater
-   
-   I prepared a Debian image that you can download [[https://filesender.renater.fr/?s=download&token=0d36a6f0-672a-45cc-9cf3-12b30c8656a4][here]] (if renater
+   I prepared a Debian image that you can download [[https://filesender.renater.fr/?s=download&token=5afd4ad6-ea0b-4f56-93c9-59a2bdbb2f4d][here]] (if renater
    dos not work, please try this [[https://www.fil.univ-lille.fr/~lipari/asee/][link]]). Then, to test if it works,
-   you can run the script =kvm.sh= to run the image into a QEMU-KVM
+   you can launch the script =kvm.sh= to run the image into a QEMU-KVM
    virtual machine.
 
    *Optional:* If you want to prepare your own image (for example,

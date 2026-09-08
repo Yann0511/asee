@@ -1,34 +1,33 @@
 
 # Table of Contents
 
-1.  [Introduction](#org9a93f91)
-    1.  [Compiling the kernel](#org713912b)
-        1.  [WARNING](#orge80da66)
-        2.  [Debugging](#orgd79fe40)
-        3.  [Compiling](#orgd5978a5)
-    2.  [Debian Image](#org5bc46bb)
-        1.  [Change link to renater](#org0e7a6cc)
-    3.  [Run the new kernel](#org6dc8fad)
-    4.  [Network problems](#org2436d40)
-2.  [Linux kernel device programming](#orgfdc81bf)
-    1.  [Part 1 : from "Hello world" to char devices](#org9f1eaa5)
-        1.  [Compiling and executing hello-1.ko](#org0bb2b38)
-        2.  [Sycalls](#org96c306b)
-        3.  [Character devices drivers](#orgda860d2)
-        4.  [From user space to kernel space](#org7ba1f34)
-    2.  [First TP](#org4f88ff9)
-    3.  [Part 2: Sysfs and ioctl](#org6a8c409)
-    4.  [Second TP](#org9a8a97c)
-    5.  [Part 3: Blocking and sleeping](#orged7dbea)
-        1.  [Blocking Processes and threads](#org5d88f5f)
-        2.  [Mutexes](#org364b76e)
-        3.  [Spinlocks and atomic operations](#org7c427fe)
-    6.  [Third TP: Blocking processes](#orgc104db4)
-3.  [Appendix: How to prepare an OS image](#orge2fdb4b)
+1.  [Introduction](#orge342a6c)
+    1.  [Compiling the kernel](#org689b82d)
+        1.  [WARNING](#org6abd156)
+        2.  [Debugging](#org4e6c146)
+        3.  [Compiling](#orga1036d3)
+    2.  [Debian Image](#orgd9590f9)
+    3.  [Run the new kernel](#org4ae7d6e)
+    4.  [Network problems](#org191929c)
+2.  [Linux kernel device programming](#orgb42964a)
+    1.  [Part 1 : from "Hello world" to char devices](#org9d2302c)
+        1.  [Compiling and executing hello-1.ko](#org0c1a57d)
+        2.  [Sycalls](#org362745e)
+        3.  [Character devices drivers](#orgb7b42ac)
+        4.  [From user space to kernel space](#org6627b04)
+    2.  [First TP](#org198ae5c)
+    3.  [Part 2: Sysfs and ioctl](#orgc589741)
+    4.  [Second TP](#orgc69ea30)
+    5.  [Part 3: Blocking and sleeping](#org891b3ce)
+        1.  [Blocking Processes and threads](#orga19e9b5)
+        2.  [Mutexes](#org6fefad4)
+        3.  [Spinlocks and atomic operations](#orgf7ce822)
+    6.  [Third TP: Blocking processes](#orgce88045)
+3.  [Appendix: How to prepare an OS image](#org1806f3f)
 
 
 
-<a id="org9a93f91"></a>
+<a id="orge342a6c"></a>
 
 # Introduction
 
@@ -56,7 +55,7 @@ First, some information on how to download, compile and launch the
 kernel in a virtual machine.
 
 
-<a id="org713912b"></a>
+<a id="org689b82d"></a>
 
 ## Compiling the kernel
 
@@ -112,7 +111,7 @@ virtio drivers too, but they are not mandatory for our course.
 out, then save the configuration file. 
 
 
-<a id="orge80da66"></a>
+<a id="org6abd156"></a>
 
 ### WARNING
 
@@ -129,7 +128,7 @@ Change it to this:
 Please, check that libssl-dev is installed in your system.
 
 
-<a id="orgd79fe40"></a>
+<a id="org4e6c146"></a>
 
 ### Debugging
 
@@ -151,7 +150,7 @@ In this course, it is not necessary to use gdb, so you can skip the
 above.
 
 
-<a id="orgd5978a5"></a>
+<a id="orga1036d3"></a>
 
 ### Compiling
 
@@ -171,7 +170,7 @@ so relax and continue reading the rest of the documentation while
 the kernel compiles.
 
 
-<a id="org5bc46bb"></a>
+<a id="orgd9590f9"></a>
 
 ## Debian Image
 
@@ -189,14 +188,9 @@ To install a virtual machine, we will use [QEMU](https://www.qemu.org/). The vir
 will run an image of a Linux distribution, on which we will install
 our compiled kernel, and the modules we will develop.
 
-
-<a id="org0e7a6cc"></a>
-
-### TODO Change link to renater
-
-I prepared a Debian image that you can download [here](https://filesender.renater.fr/?s=download&token=0d36a6f0-672a-45cc-9cf3-12b30c8656a4) (if renater
+I prepared a Debian image that you can download [here](https://filesender.renater.fr/?s=download&token=5afd4ad6-ea0b-4f56-93c9-59a2bdbb2f4d) (if renater
 dos not work, please try this [link](https://www.fil.univ-lille.fr/~lipari/asee/)). Then, to test if it works,
-you can run the script `kvm.sh` to run the image into a QEMU-KVM
+you can launch the script `kvm.sh` to run the image into a QEMU-KVM
 virtual machine.
 
 **Optional:** If you want to prepare your own image (for example,
@@ -204,7 +198,7 @@ based on Fedora instead of Debian), please follow the instructions
 at the end of this README.
 
 
-<a id="org6dc8fad"></a>
+<a id="org4ae7d6e"></a>
 
 ## Run the new kernel
 
@@ -221,7 +215,7 @@ Then you can connect to the virtual machine using
 For my image, in both cases the password is `asee`.
 
 
-<a id="org2436d40"></a>
+<a id="org191929c"></a>
 
 ## Network problems
 
@@ -246,7 +240,7 @@ To do this permanently, just add the following lines to the file
     iface <interface> inet dhcp
 
 
-<a id="orgfdc81bf"></a>
+<a id="orgb42964a"></a>
 
 # Linux kernel device programming
 
@@ -268,7 +262,7 @@ to search the kernel tree and explore the code:
 <https://elixir.bootlin.com/linux/latest/source>
 
 
-<a id="org9f1eaa5"></a>
+<a id="org9d2302c"></a>
 
 ## Part 1 : from "Hello world" to char devices
 
@@ -276,7 +270,7 @@ This part covers Chapter 1 (Introduction), Chapter 4 (Hello World),
 Chapter 5 (Preliminaries) and Chapter 6 (Character Device Drivers).
 
 
-<a id="org0bb2b38"></a>
+<a id="org0c1a57d"></a>
 
 ### Compiling and executing hello-1.ko
 
@@ -308,7 +302,7 @@ all modules with `printk` by running the command
     root@debian:/home/asee#journalctl | tail -n 5 
 
 
-<a id="org96c306b"></a>
+<a id="org362745e"></a>
 
 ### Sycalls
 
@@ -317,7 +311,7 @@ particular, run the example in section 5.2 to see the trace of
 syscalls.
 
 
-<a id="orgda860d2"></a>
+<a id="orgb7b42ac"></a>
 
 ### Character devices drivers
 
@@ -358,7 +352,7 @@ overload such functions to perform operations on the device (rather
 than on a classical file on a disk). 
 
 
-<a id="org7ba1f34"></a>
+<a id="org6627b04"></a>
 
 ### From user space to kernel space
 
@@ -381,7 +375,7 @@ content into an address in kernel space. The reverse function is
 `get_user` and `put_user`.
 
 
-<a id="org4f88ff9"></a>
+<a id="org198ae5c"></a>
 
 ## First TP
 
@@ -417,7 +411,7 @@ will print on screen "bcdefghijklmnopq" (the first 'a' has been
 overwritten). So, only the last 16 characters will be shown.
 
 
-<a id="org6a8c409"></a>
+<a id="orgc589741"></a>
 
 ## Part 2: Sysfs and ioctl
 
@@ -429,7 +423,7 @@ Read [section 8](https://sysprog21.github.io/lkmpg/#sysfs-interacting-with-your-
 interface. Read, understand, compile and execute the example.
 
 
-<a id="org9a8a97c"></a>
+<a id="orgc69ea30"></a>
 
 ## Second TP
 
@@ -460,7 +454,7 @@ global and accessible to every process.
 Implement and test your module. 
 
 
-<a id="orged7dbea"></a>
+<a id="org891b3ce"></a>
 
 ## Part 3: Blocking and sleeping
 
@@ -469,7 +463,7 @@ The slides by Luca Abeni on "Task Sleeping": [kernel\_intro\_abeni.pdf](../kerne
 The example code is on the following repository: <http://retis.santannapisa.it/luca/KernelProgramming/Src/SynchExamples.git>
 
 
-<a id="org5d88f5f"></a>
+<a id="orga19e9b5"></a>
 
 ### Blocking Processes and threads
 
@@ -478,7 +472,7 @@ sleep) by changing its status and inserting it in a waiting queue.
 See `modules/sleepmod.c` and the description [here](https://sysprog21.github.io/lkmpg/#sleep).
 
 
-<a id="org364b76e"></a>
+<a id="org6fefad4"></a>
 
 ### Mutexes
 
@@ -494,7 +488,7 @@ for example the code of the most common case [here](https://elixir.bootlin.com/l
 them when you have no stringent performance requirement.
 
 
-<a id="org7c427fe"></a>
+<a id="orgf7ce822"></a>
 
 ### Spinlocks and atomic operations
 
@@ -507,7 +501,7 @@ mutexes instead). Finally, for single operations on simple data
 (i.e. integers), consider using atomic operations.
 
 
-<a id="orgc104db4"></a>
+<a id="orgce88045"></a>
 
 ## Third TP: Blocking processes
 
@@ -535,7 +529,7 @@ block the tasks under certain circumstances.
     -   Try to think about using a mutex. What does it change?
 
 
-<a id="orge2fdb4b"></a>
+<a id="org1806f3f"></a>
 
 # Appendix: How to prepare an OS image
 
